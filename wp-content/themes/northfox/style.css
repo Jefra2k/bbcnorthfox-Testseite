@@ -222,6 +222,14 @@ button:focus-visible {
 
 /* Nächstes Spiel: das Foto liegt abgedunkelt dahinter */
 
+/* Begrüßung über dem nächsten Spiel: klein, damit das Spiel am Handy ohne Scrollen sichtbar bleibt */
+
+.wp-block-post-content > .welcome {
+	margin: 0;
+	padding: 0.75rem var(--edge) 0;
+	font-size: 1.25rem;
+}
+
 .hero {
 	position: relative;
 	isolation: isolate;
