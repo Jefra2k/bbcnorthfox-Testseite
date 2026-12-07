@@ -222,28 +222,40 @@ button:focus-visible {
 
 /* Nächstes Spiel: das Foto liegt abgedunkelt dahinter */
 
-/* Begrüßung über dem nächsten Spiel: klein, damit das Spiel am Handy ohne Scrollen sichtbar bleibt */
+/* Startseite: zweizeilige Begrüßung mit dem Logo rechts daneben, darunter das Foto der Men A, darunter das nächste Spiel */
 
 .wp-block-post-content > .welcome {
 	margin: 0;
-	padding: 0.75rem var(--edge) 0;
-	font-size: 1.25rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.3em;
+	max-width: none;
+	padding: 1rem var(--edge);
+	font-size: min(10vw, 3.5rem);
+	line-height: 1;
+	text-align: center;
+	text-wrap: balance;
+}
+
+.welcome::after {
+	content: "";
+	flex: none;
+	width: 2.1em;
+	height: 2.1em;
+	background: url(assets/images/logo.png) center / contain no-repeat;
+}
+
+.home-photo .hero-photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
 }
 
 .hero {
-	position: relative;
-	isolation: isolate;
 	background: var(--ground);
-}
-
-.hero .hero-photo {
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	opacity: 0.16;
 }
 
 .nf-next {
@@ -375,6 +387,25 @@ button:focus-visible {
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-top: 1rem;
+}
+
+/* Logo des Dienstes vor dem Namen, in der Farbe des Textes */
+.news-links .nf-button::before {
+	content: "";
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-right: 0.5rem;
+	background: currentColor;
+	-webkit-mask: var(--logo) center / contain no-repeat;
+	mask: var(--logo) center / contain no-repeat;
+}
+
+.news-links [href*="facebook.com"] {
+	--logo: url(assets/images/facebook.svg);
+}
+
+.news-links [href*="instagram.com"] {
+	--logo: url(assets/images/instagram.svg);
 }
 
 .news-load .nf-button {
@@ -638,6 +669,75 @@ button:focus-visible {
 	overflow-wrap: anywhere;
 }
 
+/* Shop: Artikel des Vereins als Raster, die von DHIKA als waagrecht scrollbare Reihe */
+
+.shop {
+	position: relative;
+	padding: 0.5rem var(--edge) 1rem;
+}
+
+.shop ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+	gap: 0.75rem;
+	max-width: 44rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.shop li {
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 0.75rem;
+	background: var(--surface);
+}
+
+.shop img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	margin-bottom: 0.5rem;
+	object-fit: cover;
+}
+
+.shop span {
+	padding-inline: 0.75rem;
+}
+
+.shop-name {
+	font-weight: 600;
+}
+
+.shop-kids {
+	color: #b9afa5;
+	font-size: 0.875rem;
+}
+
+.shop-price {
+	color: var(--orange-light);
+	font-weight: 600;
+}
+
+.shop--dhika ul {
+	display: flex;
+	max-width: none;
+	padding-bottom: 0.5rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-color: var(--line) transparent;
+}
+
+.shop--dhika li {
+	flex: 0 0 11rem;
+	scroll-snap-align: start;
+}
+
+.shop-arrow {
+	display: none;
+}
+
 /* Seite „Sponsoren“ */
 
 .wp-block-post-content > .sponsors {
@@ -681,6 +781,16 @@ button:focus-visible {
 		display: none;
 	}
 
+	/* Begrüßung groß wie die Paarung */
+	.wp-block-post-content > .welcome {
+		padding-block: 2.5rem;
+		font-size: clamp(4.5rem, 8vw, 7.5rem);
+	}
+
+	.home-photo .hero-photo {
+		aspect-ratio: 21 / 9;
+	}
+
 	.nf-next {
 		padding-block: 4rem;
 	}
@@ -690,19 +800,17 @@ button:focus-visible {
 		font-size: clamp(4.5rem, 8vw, 7.5rem);
 	}
 
-	.hero .hero-photo {
-		left: 35%;
-		width: 65%;
-		opacity: 0.55;
+	/* Startseite: das nächste Spiel mittig */
+	.hero .nf-next {
+		text-align: center;
 	}
 
-	/* weicher Übergang vom Grund ins Foto */
-	.hero::after {
-		content: "";
-		position: absolute;
-		inset: 0 30% 0 35%;
-		z-index: -1;
-		background: linear-gradient(90deg, var(--ground), transparent);
+	.hero .nf-next .nf-pairing {
+		margin-inline: auto;
+	}
+
+	.hero .nf-next .nf-actions {
+		justify-content: center;
 	}
 
 	.games-columns {
@@ -724,6 +832,54 @@ button:focus-visible {
 
 	.team-head {
 		min-height: 26rem;
+	}
+
+	/* Trainingszeiten mittig */
+	.training h2,
+	.training .note {
+		text-align: center;
+	}
+
+	.training table {
+		margin-inline: auto;
+	}
+
+	/* Pfeile des Karussells an den Rändern der Reihe */
+	.shop-arrow {
+		position: absolute;
+		top: 40%;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 2px solid var(--line);
+		border-radius: 2px;
+		background: var(--ground);
+		color: var(--text);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.shop-arrow:hover {
+		border-color: var(--orange-light);
+		color: var(--orange-light);
+	}
+
+	.shop-arrow--previous {
+		left: calc(var(--edge) - 22px);
+	}
+
+	.shop-arrow--previous::before {
+		content: "‹";
+	}
+
+	.shop-arrow--next {
+		right: calc(var(--edge) - 22px);
+	}
+
+	.shop-arrow--next::before {
+		content: "›";
 	}
 
 	.sponsors ul {
