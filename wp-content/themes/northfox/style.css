@@ -171,12 +171,6 @@ button:focus-visible {
 	list-style: none;
 }
 
-.site-menu ul ul {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	padding-left: 1rem;
-}
-
 .site-menu a {
 	display: flex;
 	align-items: center;
@@ -206,7 +200,7 @@ button:focus-visible {
 	color: var(--orange-light);
 }
 
-.nf-next .nf-game:not(.nf-game--secondary) .nf-button,
+.nf-next .nf-button,
 .news-load .nf-button {
 	border-color: var(--orange-light);
 	background: var(--orange-light);
@@ -281,26 +275,6 @@ button:focus-visible {
 	margin: 0.5rem 0;
 	font-size: clamp(2.75rem, 13vw, 6rem);
 	line-height: 0.95;
-}
-
-.nf-next .nf-game--secondary {
-	margin-top: 1.25rem;
-	padding-top: 1rem;
-	border-top: 2px solid var(--orange);
-}
-
-.nf-next .nf-game--secondary .nf-when {
-	font-size: 1.25rem;
-}
-
-.nf-next .nf-game--secondary .nf-pairing {
-	margin: 0.25rem 0;
-	font-size: 1.75rem;
-	line-height: 1.05;
-}
-
-.nf-next .nf-game--secondary .nf-actions {
-	margin-top: 0.5rem;
 }
 
 /* Spiellisten als Tafeln */
@@ -492,7 +466,7 @@ button:focus-visible {
 	padding-bottom: 3rem;
 }
 
-/* Der Kader ist eine Tabelle (Nummer, Name), gezeigt als Raster von Tafeln */
+/* Der Kader ist eine Tabelle (Nummer, Name, bei der Men A ein Porträt), gezeigt als Raster von Tafeln */
 
 .roster table,
 .roster tbody {
@@ -533,6 +507,30 @@ button:focus-visible {
 	font-weight: 700;
 	line-height: 1.05;
 	text-align: right;
+}
+
+/* Mit Porträt: das Bild oben über die ganze Tafel, darunter Nummer und Name; am Handy zwei Tafeln nebeneinander */
+
+.roster tbody:has(img) {
+	grid-template-columns: repeat(auto-fill, minmax(min(11rem, calc(50% - 0.25rem)), 1fr));
+}
+
+.roster tr:has(img) {
+	flex-wrap: wrap;
+}
+
+.roster td:has(img) {
+	order: -1;
+	flex: 0 0 calc(100% + 1.5rem);
+	margin: -0.5rem -0.75rem 0;
+}
+
+.roster img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
 }
 
 /* Seiten mit Text: Rand und Zeilenlänge */
@@ -830,8 +828,9 @@ button:focus-visible {
 		padding-block: 3.5rem;
 	}
 
+	/* Der Kopf wächst mit der Breite, sonst schneidet er vom Mannschaftsfoto die Köpfe ab */
 	.team-head {
-		min-height: 26rem;
+		min-height: clamp(26rem, 36vw, 44rem);
 	}
 
 	/* Trainingszeiten mittig */
